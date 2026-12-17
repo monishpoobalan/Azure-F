@@ -1,0 +1,32 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Personal audio recordings
+dataset/audio/
+dataset/participant_data.csv
+
+# Generated models
+models/*.pkl
+models/*.joblib
+
+# Generated results
+results/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
