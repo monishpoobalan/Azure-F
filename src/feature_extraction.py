@@ -40,6 +40,17 @@ def extract_formants(audio_path):
             f2_values.append(f2)
             f3_values.append(f3)
             frames.append([t, f1, f2, f3])
+    changes = np.diff(np.array(frames)[:, 1:], axis=0)
+
+    trajectory_features = {
+        "F1_change_mean": np.mean(np.abs(changes[:, 0])),
+        "F2_change_mean": np.mean(np.abs(changes[:, 1])),
+        "F3_change_mean": np.mean(np.abs(changes[:, 2]))
+    }
+
+    print("\nTrajectory Features")
+    for name, value in trajectory_features.items():
+        print(f"{name}: {value:.2f} Hz")
     print("Valid F1 frames:", len(f1_values))
     print("Valid F2 frames:", len(f2_values))
     print("Valid F3 frames:", len(f3_values))
@@ -58,11 +69,14 @@ def extract_formants(audio_path):
         "F2_median": np.median(f2_values),
         "F3_mean": np.mean(f3_values),
         "F3_std": np.std(f3_values),
-        "F3_median": np.median(f3_values)
+        "F3_median": np.median(f3_values),
+        "F1_change_mean": trajectory_features["F1_change_mean"],
+        "F2_change_mean": trajectory_features["F2_change_mean"],
+        "F3_change_mean": trajectory_features["F3_change_mean"]
     }
 if __name__ == "__main__":
     BASE_DIR = Path(__file__).resolve().parent.parent
-    audio_path = BASE_DIR / "dataset" / "audio" / "sample8.wav"
+    audio_path = BASE_DIR / "dataset" / "audio" / "sample10.wav"
     features = extract_formants(audio_path)
     print("\nAzure-F | Formant Analysis")
     print("-------------------------")
